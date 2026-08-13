@@ -1,40 +1,39 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
 namespace TwitterClone.Domain.Entities
 {
-    public class User
+    public class User : BaseEntity
     {
-        private Guid _id;
-        private string _firstname;
-        private string _lastname;
+        public User() : base(Guid.NewGuid())
+        {
+
+        }
+
+        private string _firstName;
+        private string _lastName;
         private string _email;
 
-        public User() 
+        public string FirstName
         {
-            _id = Guid.NewGuid();
+            get { return _firstName; }
+            set { _firstName = value; }
         }
-
-        public Guid Id
-        {  
-            get { return _id; } 
-        }
-
-        public string Firstname
+        public string LastName
         {
-            get { return _firstname; }
-            set { _firstname = value; }
+            get { return _lastName; }
+            set { _lastName = value; }
         }
-
-        public string Lastname
-        {
-            get { return _lastname; }
-            set { _firstname = value; }
-        }
-    
-
         public string Email
         {
-            get { return  _email; }
+            get { return _email; }
             set { _email = value; }
+        }
+        public override string DescribedRecord()
+        {
+            var baseRecord = base.DescribedRecord();
+            return $"{baseRecord},FirstName:{FirstName},LastName:{LastName},Email:{Email};"
         }
     }
 }
