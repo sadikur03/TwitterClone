@@ -1,21 +1,35 @@
-﻿public class Like
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace TwitterClone.Domain.Entities
 {
-    private Guid _userId;
-    private Guid _tweetId;
-    private DateTime _likedAt;
-
-    public Guid UserId
+    public class Like : BaseEntity
     {
-        get { return _userId; }
-    }
+        private Guid _userId;
+        private Guid _tweetId;
 
-    public Guid TweetId
-    {
-        get { return _tweetId; }
-    }
+        public Like() : base(Guid.NewGuid())
+        {
 
-    public DateTime LikedAt
-    {
-        get { return _likedAt; }
+        }
+
+        public Guid UserId
+        {
+            get { return _userId; }
+            set { _userId = value; }
+        }
+
+        public Guid TweetId
+        {
+            get { return _tweetId; }
+            set { _tweetId = value; }
+        }
+
+        public override string DescribedRecord()
+        {
+            var baseRecord = base.DescribedRecord();
+            return $"{baseRecord}, UserId: {UserId}, TweetId: {TweetId}";
+        }
     }
 }
